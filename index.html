@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmilingTeeth-Premium Dental Care India</title>
+<link rel="shortcut icon" href="clean.png" type="png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --sand: #F5F0E8;
+  --sand2: #EDE6D6;
+  --charcoal: #1C1C1E;
+  --charcoal2: #2D2D30;
+  --terracotta: #C0622F;
+  --terra-light: #F5E6DC;
+  --terra-dark: #8F431A;
+  --sage: #4A7C59;
+  --sage-light: #E4EDE7;
+  --ivory: #FDFAF4;
+  --white: #FFFFFF;
+  --text: #2C2A27;
+  --muted: #7A7570;
+  --border: rgba(28,28,30,0.1);
+  --whatsapp: #25D366;
+  --radius: 16px;
+  --radius-lg: 24px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; font-size:16px; }
+
+body {
+  font-family:'Outfit',sans-serif;
+  background:var(--ivory);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 64px;
+  background:rgba(253,250,244,0.88);
+  backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--border);
+  transition:padding .3s;
+}
+nav.compact { padding:12px 64px; }
+
+.brand {
+  display:flex; align-items:center; gap:10px;
+  text-decoration:none;
+}
+.brand-icon {
+  width:38px; height:38px; border-radius:10px;
+  background:var(--charcoal);
+  display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:1.1rem;
+}
+.brand-name {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem; font-weight:600; color:var(--charcoal);
+  letter-spacing:.5px;
+}
+.brand-name span { color:var(--terracotta); }
+
+.nav-links { display:flex; gap:32px; list-style:none; }
+.nav-links a {
+  text-decoration:none; font-size:.875rem; font-weight:500;
+  color:var(--muted); letter-spacing:.2px;
+  transition:color .2s;
+}
+.nav-links a:hover { color:var(--charcoal); }
+
+.nav-book {
+  background:var(--charcoal); color:#fff !important;
+  padding:9px 22px; border-radius:50px; font-size:.85rem !important;
+  font-weight:600 !important; transition:background .25s,transform .2s !important;
+}
+.nav-book:hover { background:var(--terracotta) !important; transform:translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height:100vh;
+  display:grid; grid-template-columns:1fr 1fr;
+  padding-top:80px;
+  overflow:hidden;
+}
+
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding:80px 64px 80px;
+  position:relative; z-index:1;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--terra-light); color:var(--terra-dark);
+  padding:7px 16px; border-radius:50px; font-size:.78rem;
+  font-weight:600; letter-spacing:.8px; text-transform:uppercase;
+  margin-bottom:30px; width:fit-content;
+  border:1px solid rgba(192,98,47,0.2);
+}
+.hero-eyebrow i { font-size:.75rem; }
+
+.hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.8rem,4.5vw,4.2rem);
+  line-height:1.07; color:var(--charcoal);
+  font-weight:600; margin-bottom:22px;
+  letter-spacing:-.5px;
+}
+.hero h1 em { font-style:italic; color:var(--terracotta); }
+
+.hero-sub {
+  font-size:1.02rem; color:var(--muted); line-height:1.72;
+  max-width:440px; margin-bottom:40px;
+}
+
+.hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+.btn {
+  display:inline-flex; align-items:center; gap:9px;
+  padding:13px 28px; border-radius:50px; font-size:.9rem;
+  font-weight:600; text-decoration:none; cursor:pointer;
+  border:none; font-family:'Outfit',sans-serif;
+  transition:all .25s; letter-spacing:.1px;
+}
+.btn-dark { background:var(--charcoal); color:#fff; }
+.btn-dark:hover { background:var(--terracotta); transform:translateY(-2px); }
+.btn-wa { background:var(--whatsapp); color:#fff; }
+.btn-wa:hover { filter:brightness(1.08); transform:translateY(-2px); }
+.btn-outline {
+  background:transparent; color:var(--charcoal);
+  border:1.5px solid var(--border);
+}
+.btn-outline:hover { background:var(--sand); border-color:var(--charcoal); }
+
+.hero-stats {
+  display:flex; gap:36px; margin-top:48px;
+  padding-top:36px; border-top:1px solid var(--border);
+}
+.hero-stat .num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.1rem; font-weight:600; color:var(--charcoal);
+  line-height:1;
+}
+.hero-stat .lbl {
+  font-size:.8rem; color:var(--muted); margin-top:4px; line-height:1.4;
+}
+
+/* Hero right — photo collage */
+.hero-right {
+  position:relative;
+  background:var(--sand2);
+  overflow:hidden;
+}
+.hero-main-img {
+  width:100%; height:100%;
+  object-fit:cover; object-position:center top;
+  display:block;
+}
+.hero-badge-float {
+  position:absolute; bottom:40px; left:32px;
+  background:rgba(255,255,255,0.95);
+  border-radius:var(--radius); padding:16px 22px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.12);
+  backdrop-filter:blur(12px);
+  display:flex; align-items:center; gap:14px;
+  animation:floatY 3.5s ease-in-out infinite;
+}
+@keyframes floatY {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-8px); }
+}
+.badge-icon {
+  width:42px; height:42px; background:var(--terra-light);
+  border-radius:10px; display:flex; align-items:center; justify-content:center;
+  color:var(--terracotta); font-size:1.15rem; flex-shrink:0;
+}
+.badge-title { font-weight:600; font-size:.88rem; color:var(--charcoal); }
+.badge-sub { font-size:.75rem; color:var(--muted); margin-top:2px; }
+
+.hero-badge-float2 {
+  position:absolute; top:40px; right:28px;
+  background:var(--charcoal);
+  border-radius:var(--radius); padding:14px 20px;
+  color:#fff;
+  animation:floatY 3.5s 1.5s ease-in-out infinite;
+}
+.badge2-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem; font-weight:600; color:#fff; line-height:1;
+}
+.badge2-lbl { font-size:.75rem; color:rgba(255,255,255,.6); margin-top:3px; }
+
+/* ─── TRUST ─── */
+.trust {
+  background:var(--charcoal); color:rgba(255,255,255,.75);
+  display:flex; align-items:center; justify-content:center;
+  flex-wrap:wrap; gap:0; overflow:hidden;
+}
+.trust-item {
+  display:flex; align-items:center; gap:10px;
+  padding:20px 36px; font-size:.84rem; font-weight:500;
+  border-right:1px solid rgba(255,255,255,.08);
+}
+.trust-item:last-child { border-right:none; }
+.trust-item i { color:var(--terracotta); font-size:1.05rem; flex-shrink:0; }
+
+/* ─── SECTION COMMON ─── */
+section { padding:96px 64px; }
+.label-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:.75rem; font-weight:600; text-transform:uppercase;
+  letter-spacing:1.5px; color:var(--terracotta); margin-bottom:14px;
+}
+.label-tag i { font-size:.7rem; }
+h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,3vw,2.75rem);
+  line-height:1.15; color:var(--charcoal); font-weight:600;
+  letter-spacing:-.3px;
+}
+h2 em { font-style:italic; color:var(--terracotta); }
+.sec-sub {
+  font-size:.97rem; color:var(--muted); line-height:1.72; max-width:520px;
+}
+
+/* ─── SERVICES ─── */
+#services { background:var(--white); }
+.svc-head { text-align:center; margin-bottom:60px; }
+.svc-head .sec-sub { margin:0 auto; }
+.svc-grid {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:24px; max-width:1200px; margin:0 auto;
+}
+.svc-card {
+  background:var(--ivory); border-radius:var(--radius-lg);
+  padding:36px 30px;
+  border:1px solid var(--border);
+  transition:transform .3s,box-shadow .3s,border-color .3s;
+  position:relative; overflow:hidden;
+}
+.svc-card::after {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:3px; background:linear-gradient(90deg,var(--terracotta),var(--charcoal));
+  transform:scaleX(0); transform-origin:left; transition:transform .4s;
+}
+.svc-card:hover { transform:translateY(-5px); box-shadow:0 16px 48px rgba(0,0,0,.09); border-color:rgba(192,98,47,.2); }
+.svc-card:hover::after { transform:scaleX(1); }
+.svc-icon {
+  width:48px; height:48px; border-radius:12px;
+  background:var(--terra-light); color:var(--terracotta);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.2rem; margin-bottom:20px;
+}
+.svc-card h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem; font-weight:600; color:var(--charcoal); margin-bottom:10px;
+}
+.svc-card p { font-size:.875rem; color:var(--muted); line-height:1.67; }
+.svc-price {
+  display:inline-block; margin-top:18px;
+  font-size:.8rem; font-weight:600; color:var(--terra-dark);
+  background:var(--terra-light); padding:4px 12px; border-radius:50px;
+}
+
+/* ─── WHY US ─── */
+#why { background:var(--sand); }
+.why-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1200px; margin:0 auto; }
+
+.why-features-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:36px; }
+.why-feat {
+  background:var(--white); border-radius:var(--radius);
+  padding:22px 20px; border:1px solid var(--border);
+  transition:border-color .25s,transform .25s;
+}
+.why-feat:hover { border-color:rgba(192,98,47,.3); transform:translateY(-2px); }
+.why-feat i { color:var(--terracotta); font-size:1.3rem; margin-bottom:12px; display:block; }
+.why-feat h4 { font-size:.9rem; font-weight:600; color:var(--charcoal); margin-bottom:6px; }
+.why-feat p { font-size:.8rem; color:var(--muted); line-height:1.6; }
+
+/* Reviews stack */
+.reviews-stack { display:flex; flex-direction:column; gap:18px; }
+.review-card {
+  background:var(--white); border-radius:var(--radius-lg);
+  padding:26px 24px; border:1px solid var(--border);
+}
+.review-stars { color:#F5A623; font-size:.9rem; margin-bottom:12px; letter-spacing:1px; }
+.review-text { font-size:.88rem; color:var(--muted); line-height:1.7; font-style:italic; margin-bottom:18px; }
+.review-person { display:flex; align-items:center; gap:12px; }
+.review-photo {
+  width:42px; height:42px; border-radius:50%;
+  object-fit:cover; object-position:center top;
+  border:2px solid var(--terra-light);
+}
+.review-name { font-weight:600; font-size:.88rem; color:var(--charcoal); }
+.review-loc { font-size:.75rem; color:var(--muted); }
+
+/* ─── DOCTORS ─── */
+#team { background:var(--white); }
+.team-head { text-align:center; margin-bottom:56px; }
+.team-grid {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:24px; max-width:1200px; margin:0 auto;
+}
+.doc-card {
+  border-radius:var(--radius-lg); overflow:hidden;
+  border:1px solid var(--border);
+  transition:transform .3s,box-shadow .3s;
+  background:var(--ivory);
+}
+.doc-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.1); }
+.doc-photo-wrap { position:relative; height:240px; overflow:hidden; background:var(--sand2); }
+.doc-photo-wrap img {
+  width:100%; height:100%; object-fit:cover; object-position:center top;
+  transition:transform .5s;
+}
+.doc-card:hover .doc-photo-wrap img { transform:scale(1.04); }
+.doc-body { padding:22px 20px; }
+.doc-body h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem; font-weight:600; color:var(--charcoal); margin-bottom:4px;
+}
+.doc-role { font-size:.78rem; color:var(--terracotta); font-weight:600; margin-bottom:10px; letter-spacing:.3px; text-transform:uppercase; }
+.doc-body p { font-size:.82rem; color:var(--muted); line-height:1.6; }
+
+/* ─── BOOKING ─── */
+#booking { background:var(--sand); }
+.booking-grid { display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start; max-width:1200px; margin:0 auto; }
+
+.booking-form {
+  background:var(--white); border-radius:var(--radius-lg);
+  padding:44px 40px; border:1px solid var(--border);
+}
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-group { margin-bottom:18px; }
+.form-group label {
+  display:block; font-size:.78rem; font-weight:600;
+  color:var(--charcoal); margin-bottom:7px; letter-spacing:.3px; text-transform:uppercase;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:12px 14px; border-radius:10px;
+  border:1.5px solid var(--border); font-family:'Outfit',sans-serif;
+  font-size:.875rem; color:var(--text); background:var(--ivory);
+  transition:border-color .2s,box-shadow .2s; outline:none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color:var(--terracotta); box-shadow:0 0 0 3px rgba(192,98,47,.1);
+}
+.form-group textarea { resize:vertical; min-height:90px; }
+.form-submit {
+  width:100%; padding:14px; border-radius:50px;
+  background:var(--charcoal); color:#fff; border:none;
+  font-family:'Outfit',sans-serif; font-size:.95rem; font-weight:600;
+  cursor:pointer; transition:all .25s; margin-top:6px;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.form-submit:hover { background:var(--terracotta); transform:translateY(-2px); }
+
+/* Contact side */
+.contact-side h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.65rem; font-weight:600; color:var(--charcoal); margin-bottom:14px;
+}
+.contact-side p { font-size:.9rem; color:var(--muted); line-height:1.72; margin-bottom:28px; }
+
+.contact-btns { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+.contact-btn {
+  display:flex; align-items:center; gap:14px;
+  background:var(--white); border-radius:var(--radius);
+  padding:16px 18px; border:1px solid var(--border); text-decoration:none;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.contact-btn:hover { transform:translateX(5px); box-shadow:0 6px 20px rgba(0,0,0,.07); border-color:rgba(192,98,47,.2); }
+.cb-icon {
+  width:44px; height:44px; border-radius:10px;
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+  flex-shrink:0;
+}
+.cb-wa { background:#e6f9ee; color:var(--whatsapp); }
+.cb-ph { background:#EEF2FF; color:#4338CA; }
+.cb-em { background:#FEF3E2; color:#92400E; }
+.cb-title { font-weight:600; font-size:.875rem; color:var(--charcoal); }
+.cb-val { font-size:.78rem; color:var(--muted); margin-top:2px; }
+
+.hours-box {
+  background:var(--charcoal); border-radius:var(--radius-lg);
+  padding:26px 26px; color:#fff;
+}
+.hours-box h4 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem; font-weight:600; color:var(--terracotta); margin-bottom:16px;
+  display:flex; align-items:center; gap:8px;
+}
+.hour-row {
+  display:flex; justify-content:space-between;
+  font-size:.85rem; padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,.07);
+  color:rgba(255,255,255,.7);
+}
+.hour-row:last-child { border:none; }
+.hour-row .time { color:var(--terracotta); font-weight:600; }
+
+/* ─── FAQ ─── */
+#faq { background:var(--white); }
+.faq-wrap { display:grid; grid-template-columns:1fr 1fr; gap:80px; max-width:1200px; margin:0 auto; align-items:start; }
+.faq-list { display:flex; flex-direction:column; gap:12px; }
+.faq-item { border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--ivory); }
+.faq-q {
+  width:100%; background:none; border:none; cursor:pointer;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 22px; font-family:'Outfit',sans-serif;
+  font-size:.9rem; font-weight:600; color:var(--charcoal); text-align:left; gap:16px;
+}
+.faq-q i { color:var(--terracotta); transition:transform .3s; flex-shrink:0; font-size:.85rem; }
+.faq-a {
+  max-height:0; overflow:hidden;
+  font-size:.85rem; color:var(--muted); line-height:1.72;
+  padding:0 22px; transition:max-height .4s ease,padding .3s;
+}
+.faq-item.open .faq-a { max-height:200px; padding:0 22px 18px; }
+.faq-item.open .faq-q i { transform:rotate(180deg); }
+
+/* ─── FOOTER ─── */
+footer { background:var(--charcoal); color:rgba(255,255,255,.65); padding:64px 64px 28px; }
+.footer-grid {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1.5fr;
+  gap:52px; max-width:1200px; margin:0 auto 52px;
+}
+.footer-brand p { font-size:.85rem; line-height:1.75; max-width:280px; margin-top:16px; }
+.footer-col h5 {
+  color:#fff; font-size:.85rem; font-weight:600;
+  margin-bottom:18px; letter-spacing:.5px; text-transform:uppercase;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
+.footer-col ul a {
+  text-decoration:none; color:rgba(255,255,255,.55);
+  font-size:.85rem; transition:color .2s;
+  display:flex; align-items:center; gap:7px;
+}
+.footer-col ul a:hover { color:var(--terracotta); }
+.footer-col ul a i { font-size:.75rem; }
+.footer-bottom {
+  max-width:1200px; margin:0 auto;
+  border-top:1px solid rgba(255,255,255,.08);
+  padding-top:22px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:.8rem;
+}
+.footer-bottom a { color:var(--terracotta); text-decoration:none; }
+
+/* ─── WA FLOAT ─── */
+.wa-fab {
+  position:fixed; bottom:28px; right:28px; z-index:999;
+  width:58px; height:58px; border-radius:50%;
+  background:var(--whatsapp); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.55rem; text-decoration:none;
+  box-shadow:0 6px 24px rgba(37,211,102,.45);
+  transition:transform .2s;
+}
+.wa-fab:hover { transform:scale(1.1); }
+.wa-label {
+  position:absolute; right:68px;
+  background:var(--charcoal); color:#fff;
+  font-size:.78rem; font-weight:600; font-family:'Outfit',sans-serif;
+  padding:7px 13px; border-radius:8px; white-space:nowrap;
+  opacity:0; pointer-events:none; transition:opacity .2s;
+}
+.wa-fab:hover .wa-label { opacity:1; }
+
+/* ─── ANIMATIONS ─── */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease,transform .6s ease; }
+.reveal.visible { opacity:1; transform:none; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:none; }
+}
+.hero-left > * { animation:fadeUp .8s ease both; }
+.hero-left > *:nth-child(2) { animation-delay:.1s; }
+.hero-left > *:nth-child(3) { animation-delay:.2s; }
+.hero-left > *:nth-child(4) { animation-delay:.3s; }
+.hero-left > *:nth-child(5) { animation-delay:.4s; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  nav { padding:14px 24px; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; min-height:auto; }
+  .hero-left { padding:60px 24px 48px; }
+  .hero-right { height:380px; }
+  section { padding:64px 24px; }
+  .svc-grid { grid-template-columns:1fr 1fr; }
+  .why-grid,.booking-grid,.faq-wrap { grid-template-columns:1fr; gap:40px; }
+  .team-grid { grid-template-columns:1fr 1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:32px; }
+  .trust-item { padding:14px 20px; font-size:.8rem; }
+  .why-features-grid { grid-template-columns:1fr; }
+}
+@media(max-width:560px){
+  .svc-grid { grid-template-columns:1fr; }
+  .team-grid { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+  .hero-stats { gap:20px; flex-wrap:wrap; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="brand">
+    <div class="brand-icon"><i class="fa-solid fa-tooth"></i></div>
+    <span class="brand-name">Smiling<span>Teeth</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#team">Doctors</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#booking" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <i class="fa-solid fa-circle-check"></i>
+      NABH Accredited · Delhi's #1 Rated Clinic
+    </div>
+    <h1>Your Perfect<br>Smile Starts<br><em>Right Here</em></h1>
+    <p class="hero-sub">Advanced dental care combining the latest technology with genuine warmth. Trusted by over 10,000 patients across India — from first-timers to complete smile makeovers.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn btn-dark">
+        <i class="fa-regular fa-calendar-check"></i> Book Appointment
+      </a>
+      <a href="https://wa.me/919876543210?text=Hello%20SmilingTeeth!%20I%20want%20to%20book%20an%20appointment." target="_blank" class="btn btn-wa">
+        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">10,000+</div>
+        <div class="lbl">Happy Patients<br>Across India</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">15 Yrs</div>
+        <div class="lbl">Clinical<br>Excellence</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">4.9 ★</div>
+        <div class="lbl">Google Rating<br>(2,400+ Reviews)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <!-- Real clinic/dental photo via Unsplash -->
+    <img
+      src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=900&auto=format&fit=crop&q=80"
+      alt="Modern dental clinic treatment room"
+      class="hero-main-img"
+    >
+    <div class="hero-badge-float">
+      <div class="badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div>
+        <div class="badge-title">Pain-Free Guarantee</div>
+        <div class="badge-sub">Advanced sedation available</div>
+      </div>
+    </div>
+    <div class="hero-badge-float2">
+      <div class="badge2-num">0%</div>
+      <div class="badge2-lbl">EMI Available</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item"><i class="fa-solid fa-award"></i> NABH Accredited Clinic</div>
+  <div class="trust-item"><i class="fa-solid fa-indian-rupee-sign"></i> EMI Starting ₹999/month</div>
+  <div class="trust-item"><i class="fa-solid fa-file-medical"></i> Cashless Insurance Accepted</div>
+  <div class="trust-item"><i class="fa-solid fa-bolt"></i> Same-Day Emergency Slots</div>
+  <div class="trust-item"><i class="fa-solid fa-location-dot"></i> Delhi · Noida · Gurgaon</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="svc-head">
+    <div class="label-tag"><i class="fa-solid fa-sparkles"></i> Our Treatments</div>
+    <h2>Complete Dental <em>Care</em></h2>
+    <p class="sec-sub">From preventive check-ups to full smile transformations — all specialties under one roof with state-of-the-art equipment.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+      <h3>Teeth Whitening</h3>
+      <p>Professional laser whitening that brightens your smile up to 8 shades in a single 60-minute session. Safe, effective, long-lasting results.</p>
+      <span class="svc-price">From ₹3,999</span>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <h3>Dental Implants</h3>
+      <p>Titanium implants that look, feel, and function like natural teeth. Lifetime solution with one of India's highest success rates.</p>
+      <span class="svc-price">From ₹25,000</span>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon"><i class="fa-solid fa-align-center"></i></div>
+      <h3>Braces & Aligners</h3>
+      <p>Traditional braces or discreet Invisalign clear aligners — perfectly aligned teeth for children and adults alike.</p>
+      <span class="svc-price">From ₹18,000</span>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon"><i class="fa-solid fa-microscope"></i></div>
+      <h3>Root Canal Therapy</h3>
+      <p>Painless, single-visit root canal using rotary endo technology. Save your natural tooth with zero discomfort.</p>
+      <span class="svc-price">From ₹4,500</span>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon"><i class="fa-solid fa-child-reaching"></i></div>
+      <h3>Pediatric Dentistry</h3>
+      <p>Gentle, child-friendly dental care in a fun, welcoming environment. We make dental visits children actually enjoy!</p>
+      <span class="svc-price">From ₹500</span>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon"><i class="fa-solid fa-star"></i></div>
+      <h3>Smile Makeover</h3>
+      <p>Complete cosmetic transformation using veneers, crowns, and bonding. Get your dream smile with a bespoke treatment plan.</p>
+      <span class="svc-price">Custom Plan</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="label-tag"><i class="fa-solid fa-circle-info"></i> Why SmilingTeeth</div>
+      <h2>Care You Can<br><em>Truly Trust</em></h2>
+      <p class="sec-sub" style="margin-top:14px;">We combine cutting-edge technology with genuine compassion — because your smile deserves both.</p>
+      <div class="why-features-grid">
+        <div class="why-feat reveal">
+          <i class="fa-solid fa-robot"></i>
+          <h4>AI-Assisted Diagnosis</h4>
+          <p>Digital X-rays with AI analysis for precise, early detection of issues.</p>
+        </div>
+        <div class="why-feat reveal">
+          <i class="fa-solid fa-syringe"></i>
+          <h4>Pain-Free Treatment</h4>
+          <p>Advanced anaesthesia and oral sedation for a comfortable experience.</p>
+        </div>
+        <div class="why-feat reveal">
+          <i class="fa-solid fa-shield-virus"></i>
+          <h4>Hospital-Grade Sterilisation</h4>
+          <p>Autoclave sterilisation of every instrument for every single patient.</p>
+        </div>
+        <div class="why-feat reveal">
+          <i class="fa-solid fa-mobile-screen"></i>
+          <h4>Digital Health Records</h4>
+          <p>Access your complete dental history and reports anytime via app.</p>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-stack">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Dr. Sharma completely transformed my smile! The team was so professional and made me feel at ease throughout. My Invisalign results are incredible — worth every rupee!"</p>
+        <div class="review-person">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" alt="Priya Mehta" class="review-photo">
+          <div>
+            <div class="review-name">Priya Mehta</div>
+            <div class="review-loc"><i class="fa-solid fa-location-dot" style="font-size:.65rem;color:var(--terracotta);margin-right:3px;"></i>South Delhi</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I was terrified of dentists, but SmilingTeeth changed that completely. The root canal was absolutely painless! Best clinic in Delhi by far. Highly recommended!"</p>
+        <div class="review-person">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80" alt="Rahul Agarwal" class="review-photo">
+          <div>
+            <div class="review-name">Rahul Agarwal</div>
+            <div class="review-loc"><i class="fa-solid fa-location-dot" style="font-size:.65rem;color:var(--terracotta);margin-right:3px;"></i>Gurgaon</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Got my implants done here 3 years ago and they still feel perfectly natural. The follow-up care has been excellent. Wouldn't go anywhere else."</p>
+        <div class="review-person">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&auto=format&fit=crop&q=80" alt="Sunita Verma" class="review-photo">
+          <div>
+            <div class="review-name">Sunita Verma</div>
+            <div class="review-loc"><i class="fa-solid fa-location-dot" style="font-size:.65rem;color:var(--terracotta);margin-right:3px;"></i>Noida</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="team-head">
+    <div class="label-tag" style="justify-content:center;"><i class="fa-solid fa-user-doctor"></i> Our Specialists</div>
+    <h2>Meet Your <em>Dental Team</em></h2>
+    <p class="sec-sub" style="margin:10px auto 0;">Highly qualified, compassionate doctors dedicated to delivering exceptional dental care.</p>
+  </div>
+  <div class="team-grid">
+    <div class="doc-card reveal">
+      <div class="doc-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&auto=format&fit=crop&q=80" alt="Dr. Rajesh Sharma">
+      </div>
+      <div class="doc-body">
+        <h3>Dr. Rajesh Sharma</h3>
+        <div class="doc-role">Chief Surgeon · Implantologist</div>
+        <p>MDS Oral Surgery, AIIMS Delhi. 20+ years expertise in implants and complex restorations.</p>
+      </div>
+    </div>
+    <div class="doc-card reveal">
+      <div class="doc-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&auto=format&fit=crop&q=80" alt="Dr. Ananya Gupta">
+      </div>
+      <div class="doc-body">
+        <h3>Dr. Ananya Gupta</h3>
+        <div class="doc-role">Cosmetic Dentist · Orthodontist</div>
+        <p>MDS Orthodontics, Delhi University. Specialist in smile makeovers, veneers and Invisalign.</p>
+      </div>
+    </div>
+    <div class="doc-card reveal">
+      <div class="doc-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&auto=format&fit=crop&q=80" alt="Dr. Vikram Nair">
+      </div>
+      <div class="doc-body">
+        <h3>Dr. Vikram Nair</h3>
+        <div class="doc-role">Endodontist · Restorative</div>
+        <p>MDS Endodontics, Manipal. Expert in painless root canals and advanced restorative work.</p>
+      </div>
+    </div>
+    <div class="doc-card reveal">
+      <div class="doc-photo-wrap">
+        <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=400&auto=format&fit=crop&q=80" alt="Dr. Pooja Mathur">
+      </div>
+      <div class="doc-body">
+        <h3>Dr. Pooja Mathur</h3>
+        <div class="doc-role">Pediatric Dentist</div>
+        <p>MDS Pedodontics, KGMC Lucknow. Adored by children for her gentle, playful approach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-grid">
+    <div class="booking-form">
+      <div class="label-tag"><i class="fa-regular fa-calendar-check"></i> Book Appointment</div>
+      <h2 style="font-size:1.85rem;margin-bottom:26px;">Schedule Your<br><em>Visit Today</em></h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Aditya Kumar" id="fname">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 98765 43210" id="phone">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="bdate">
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select id="btime">
+            <option value="">Select slot</option>
+            <option>09:00 AM – 10:00 AM</option>
+            <option>10:00 AM – 11:00 AM</option>
+            <option>11:00 AM – 12:00 PM</option>
+            <option>12:00 PM – 01:00 PM</option>
+            <option>02:00 PM – 03:00 PM</option>
+            <option>03:00 PM – 04:00 PM</option>
+            <option>04:00 PM – 05:00 PM</option>
+            <option>05:00 PM – 06:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Treatment Required</label>
+        <select id="bservice">
+          <option value="">Select a service</option>
+          <option>Teeth Whitening</option>
+          <option>Dental Implants</option>
+          <option>Braces / Invisalign</option>
+          <option>Root Canal Therapy</option>
+          <option>Routine Checkup & Cleaning</option>
+          <option>Pediatric Dentistry</option>
+          <option>Smile Makeover Consultation</option>
+          <option>Emergency / Toothache</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Describe Your Concern</label>
+        <textarea placeholder="Briefly describe your symptoms or what you need…" id="bmsg"></textarea>
+      </div>
+      <button class="form-submit" onclick="bookViaWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i> Confirm via WhatsApp
+      </button>
+    </div>
+
+    <div class="contact-side">
+      <div class="label-tag"><i class="fa-solid fa-phone-volume"></i> Contact Us</div>
+      <h3>Reach Us <em style="font-style:italic;color:var(--terracotta);">Instantly</em></h3>
+      <p>Prefer to speak directly? Our team replies within minutes on WhatsApp — even for emergencies.</p>
+      <div class="contact-btns">
+        <a href="https://wa.me/919876543210?text=Hi%20SmilingTeeth!%20I%20need%20an%20appointment." target="_blank" class="contact-btn">
+          <div class="cb-icon cb-wa"><i class="fa-brands fa-whatsapp"></i></div>
+          <div>
+            <div class="cb-title">WhatsApp Chat</div>
+            <div class="cb-val">+91 98765 43210 — Instant response</div>
+          </div>
+        </a>
+        <a href="tel:+911145678900" class="contact-btn">
+          <div class="cb-icon cb-ph"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="cb-title">Call Clinic</div>
+            <div class="cb-val">+91 11 4567 8900 — Mon–Sat 9AM–7PM</div>
+          </div>
+        </a>
+        <a href="mailto:care@smilingteeth.in" class="contact-btn">
+          <div class="cb-icon cb-em"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="cb-title">Email Us</div>
+            <div class="cb-val">care@smilingteeth.in</div>
+          </div>
+        </a>
+      </div>
+      <div class="hours-box">
+        <h4><i class="fa-regular fa-clock"></i> Clinic Hours</h4>
+        <div class="hour-row"><span>Monday – Friday</span><span class="time">9:00 AM – 7:00 PM</span></div>
+        <div class="hour-row"><span>Saturday</span><span class="time">9:00 AM – 5:00 PM</span></div>
+        <div class="hour-row"><span>Sunday</span><span class="time">10:00 AM – 2:00 PM</span></div>
+        <div class="hour-row"><span>Emergency</span><span class="time">24 / 7 via WhatsApp</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-wrap">
+    <div>
+      <div class="label-tag"><i class="fa-solid fa-circle-question"></i> FAQ</div>
+      <h2>Common <em>Questions</em></h2>
+      <p class="sec-sub" style="margin-top:14px;margin-bottom:32px;">Everything you need to know before your first visit.</p>
+      <a href="https://wa.me/919876543210?text=Hi%20SmilingTeeth!%20I%20have%20a%20question." target="_blank" class="btn btn-wa">
+        <i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp
+      </a>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Do you accept dental insurance? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-a">Yes! We accept all major insurers including Star Health, ICICI Lombard, Bajaj Allianz, and government CGHS/ECHS cards. Our team handles all cashless processing for you.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Is root canal treatment painful? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-a">Absolutely not. With modern anaesthesia and our rotary endodontics technique, root canal at SmilingTeeth is completely painless. Most patients are genuinely surprised by how comfortable it is.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">How long do dental implants last? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-a">Dental implants are designed to be a lifetime solution. With proper care and regular check-ups they can last 25+ years. We use internationally certified titanium implants with a 10-year warranty.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">Is EMI available? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-a">Yes — 0% interest EMI is available through HDFC, ICICI, SBI, and Axis Bank on treatments above ₹5,000. We also offer our own in-house payment plans. Ask our front desk for details.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">What age is right for braces? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-a">Treatment can start from age 10-12 for children. There is no upper age limit for adults — clear aligners like Invisalign are especially popular with working professionals as they're nearly invisible.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="faq(this)">How do I book an emergency appointment? <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-a">WhatsApp us immediately at +91 98765 43210. We respond within minutes and keep emergency slots open every day including Sundays. Never ignore dental pain — reach out anytime.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="brand" style="display:inline-flex;">
+        <div class="brand-icon"><i class="fa-solid fa-tooth"></i></div>
+        <span class="brand-name" style="color:#fff;">Smiling<span>Teeth</span></span>
+      </a>
+      <p>Premium dental care trusted by 10,000+ patients across India. Bringing healthy, confident smiles to families since 2009.</p>
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;font-size:.9rem;transition:all .2s;" onmouseover="this.style.color='var(--terracotta)'" onmouseout="this.style.color='rgba(255,255,255,.5)'"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;font-size:.9rem;transition:all .2s;" onmouseover="this.style.color='var(--terracotta)'" onmouseout="this.style.color='rgba(255,255,255,.5)'"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" style="width:36px;height:36px;background:rgba(255,255,255,.08);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);text-decoration:none;font-size:.9rem;transition:all .2s;" onmouseover="this.style.color='var(--terracotta)'" onmouseout="this.style.color='rgba(255,255,255,.5)'"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Treatments</h5>
+      <ul>
+        <li><a href="#services"><i class="fa-solid fa-angle-right"></i>Teeth Whitening</a></li>
+        <li><a href="#services"><i class="fa-solid fa-angle-right"></i>Dental Implants</a></li>
+        <li><a href="#services"><i class="fa-solid fa-angle-right"></i>Braces & Aligners</a></li>
+        <li><a href="#services"><i class="fa-solid fa-angle-right"></i>Root Canal</a></li>
+        <li><a href="#services"><i class="fa-solid fa-angle-right"></i>Smile Makeover</a></li>
+        <li><a href="#services"><i class="fa-solid fa-angle-right"></i>Pediatric Care</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#why"><i class="fa-solid fa-angle-right"></i>About Us</a></li>
+        <li><a href="#team"><i class="fa-solid fa-angle-right"></i>Our Doctors</a></li>
+        <li><a href="#booking"><i class="fa-solid fa-angle-right"></i>Book Appointment</a></li>
+        <li><a href="#faq"><i class="fa-solid fa-angle-right"></i>FAQ</a></li>
+        <li><a href="#"><i class="fa-solid fa-angle-right"></i>Patient Portal</a></li>
+        <li><a href="#"><i class="fa-solid fa-angle-right"></i>Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Visit Us</h5>
+      <ul>
+        <li><a href="#"><i class="fa-solid fa-location-dot"></i>B-14, Connaught Place, New Delhi – 110001</a></li>
+        <li><a href="tel:+911145678900"><i class="fa-solid fa-phone"></i>+91 11 4567 8900</a></li>
+        <li><a href="https://wa.me/919876543210" target="_blank" style="color:var(--terracotta)!important;font-weight:600;"><i class="fa-brands fa-whatsapp"></i>+91 98765 43210</a></li>
+        <li><a href="mailto:care@smilingteeth.in"><i class="fa-solid fa-envelope"></i>care@smilingteeth.in</a></li>
+        <li><a href="#" style="margin-top:6px;background:rgba(255,255,255,.06);padding:8px 12px;border-radius:8px;"><i class="fa-solid fa-map-pin"></i>Also in Noida · Gurgaon · Faridabad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 SmilingTeeth Dental Clinic Pvt. Ltd. &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></span>
+    <span style="color:var(--terracotta);">Crafted with care for a healthier India <i class="fa-solid fa-heart" style="font-size:.7rem;"></i></span>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/919876543210?text=Hello%20SmilingTeeth!%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" class="wa-fab">
+  <span class="wa-label">Chat with us!</span>
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('compact', window.scrollY > 40);
+});
+
+function faq(btn){
+  const item = btn.parentElement;
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!open) item.classList.add('open');
+}
+
+function bookViaWhatsApp(){
+  const n=document.getElementById('fname').value.trim();
+  const p=document.getElementById('phone').value.trim();
+  const d=document.getElementById('bdate').value;
+  const t=document.getElementById('btime').value;
+  const s=document.getElementById('bservice').value;
+  const m=document.getElementById('bmsg').value.trim();
+  if(!n||!p||!d||!t||!s){
+    alert('Please fill in Name, Phone, Date, Time, and Service.');
+    return;
+  }
+  const txt=`Hello SmilingTeeth! 🦷\n\nAppointment Request:\n\n👤 Name: ${n}\n📞 Phone: ${p}\n📅 Date: ${d}\n🕐 Time: ${t}\n💉 Service: ${s}${m?'\n📝 Notes: '+m:''}\n\nPlease confirm my booking. Thank you!`;
+  window.open('https://wa.me/919876543210?text='+encodeURIComponent(txt),'_blank');
+}
+
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
